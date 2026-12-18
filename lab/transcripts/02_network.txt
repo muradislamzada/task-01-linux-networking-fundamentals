@@ -1,0 +1,49 @@
+$ wsl -d Ubuntu -- bash lab/network_demo.sh
+=== IP unvanlari (ip addr) ===
+lo               UNKNOWN        127.0.0.1/8 10.255.255.254/32 ::1/128
+eth0             UP             172.19.144.248/20 fe80::215:5dff:fefa:e151/64
+
+=== Marsrutlasdirma cedveli (ip route) ===
+default via 172.19.144.1 dev eth0 proto kernel
+172.19.144.0/20 dev eth0 proto kernel scope link src 172.19.144.248
+
+=== Dinleyen portlar (ss -tulnp, yalniz TCP/UDP listen) ===
+Netid State  Recv-Q Send-Q  Local Address:Port Peer Address:PortProcess
+udp   UNCONN 0      0          127.0.0.54:53        0.0.0.0:*
+udp   UNCONN 0      0       127.0.0.53%lo:53        0.0.0.0:*
+udp   UNCONN 0      0      10.255.255.254:53        0.0.0.0:*
+udp   UNCONN 0      0           127.0.0.1:323       0.0.0.0:*
+udp   UNCONN 0      0               [::1]:323          [::]:*
+tcp   LISTEN 0      1000   10.255.255.254:53        0.0.0.0:*
+tcp   LISTEN 0      4096       127.0.0.54:53        0.0.0.0:*
+tcp   LISTEN 0      4096    127.0.0.53%lo:53        0.0.0.0:*
+
+=== DNS: localhost -> 127.0.0.1 (getent, sistem NSS vasitesile) ===
+::1             localhost
+
+=== Ping: yalnizca localhost (127.0.0.1), xarici host yoxdur ===
+PING 127.0.0.1 (127.0.0.1) 56(84) bytes of data.
+64 bytes from 127.0.0.1: icmp_seq=1 ttl=64 time=0.059 ms
+64 bytes from 127.0.0.1: icmp_seq=2 ttl=64 time=0.038 ms
+64 bytes from 127.0.0.1: icmp_seq=3 ttl=64 time=0.090 ms
+
+--- 127.0.0.1 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2032ms
+rtt min/avg/max/mdev = 0.038/0.062/0.090/0.021 ms
+
+=== Sadə localhost HTTP serveri qaldirilir (Python, port 8000) ===
+=== curl ile HTTP basliqlarini gormek (HTTP -> acig metn) ===
+HTTP/1.0 200 OK
+Server: SimpleHTTP/0.6 Python/3.12.3
+Date: Fri, 18 Dec 2026 18:21:36 GMT
+Content-type: text/html; charset=utf-8
+Content-Length: 187
+
+
+=== /etc/services-den tanis portlarin qeydi (HTTP/HTTPS/SSH/DNS) ===
+domain		53/tcp				# Domain Name Server
+domain		53/udp
+http		80/tcp		www		# WorldWideWeb HTTP
+https		443/tcp				# http protocol over TLS/SSL
+https		443/udp				# HTTP/3
+ssh		22/tcp				# SSH Remote Login Protocol

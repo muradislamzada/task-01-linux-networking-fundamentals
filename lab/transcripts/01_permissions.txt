@@ -1,0 +1,28 @@
+$ wsl -d Ubuntu -- bash lab/permissions_demo.sh
+=== umask ===
+0022
+
+=== fayllar yaradılır ===
+total 0
+-rw-r--r-- 1 urad_slamzada urad_slamzada 0 Dec 18 22:21 script.sh
+-rw-r--r-- 1 urad_slamzada urad_slamzada 0 Dec 18 22:21 secret.txt
+
+=== chmod 600 secret.txt (yalniz sahib oxuyub yaza bilir) ===
+-rw------- 1 urad_slamzada urad_slamzada 0 Dec 18 22:21 secret.txt
+
+=== chmod 755 script.sh (sahib hamisi, qalanlar oxu+icra) ===
+-rwxr-xr-x 1 urad_slamzada urad_slamzada 0 Dec 18 22:21 script.sh
+
+=== simvolik rejim: u+x,g-w,o-rwx secret.txt ===
+-rwx------ 1 urad_slamzada urad_slamzada 0 Dec 18 22:21 secret.txt
+
+=== stat ile ededi + simvolik gorunus ===
+-rwx------  700  secret.txt
+-rwxr-xr-x  755  script.sh
+
+=== id / groups ===
+uid=1000(urad_slamzada) gid=1000(urad_slamzada) groups=1000(urad_slamzada),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev),100(users),1001(docker)
+urad_slamzada adm cdrom sudo dip plugdev users docker
+
+=== SUID numunesi: /usr/bin/passwd ===
+-rwsr-xr-x 1 root root 64152 May 30  2024 /usr/bin/passwd
